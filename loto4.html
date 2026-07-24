@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <h1>로또번호 생성기</h1>
+    <button id="btn1">Click Me</button>
+    <div class="container">
+      <ul id="list"></ul>
+    </div>
+    <script>
+      const btn1 = document.getElementById("btn1");
+      const list = document.getElementById("list");
+
+      btn1.addEventListener("click", () => {
+        // 사실은 여기는 함수 블럭 입니다.
+        const numbers = [];
+        while (numbers.length < 6) {
+          const num = Math.floor(Math.random() * 45) + 1;
+          if (!numbers.includes(num)) {
+            numbers.sort((a, b) => a - b);
+            numbers.push(num);
+          }
+        }
+        numbers.sort((a, b) => a - b);
+        const li = document.createElement("li");
+        li.textContent = numbers.join(",");
+        list.appendChild(li);
+      });
+    </script>
+  </body>
+</html>
